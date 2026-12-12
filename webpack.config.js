@@ -4,7 +4,6 @@ import FileManagerPlugin from 'filemanager-webpack-plugin';
 import BundleAnalyzerPlugin from 'webpack-bundle-analyzer';
 import CompressionPlugin from 'compression-webpack-plugin';
 import { DuplicatesPlugin } from 'inspectpack/plugin';
-import { CleanWebpackPlugin } from 'clean-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import 'path';
 // import ESLintPlugin from 'eslint-webpack-plugin';
@@ -15,7 +14,6 @@ const FileManagerPlugin = require('filemanager-webpack-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const CompressionPlugin = require('compression-webpack-plugin');
 const { DuplicatesPlugin } = require('inspectpack/plugin');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const UnminifiedWebpackPlugin = require('unminified-webpack-plugin');
@@ -38,7 +36,6 @@ const commonPlugins = [
   new webpack.ProvidePlugin({ Buffer: ['buffer', 'Buffer'] }),
   new webpack.HotModuleReplacementPlugin(),
   new ESLintPlugin({ extensions: ['js'] }),
-  new CleanWebpackPlugin(),
   new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 1 }),
   new HtmlWebpackPlugin({ template: 'index.html' }),
   new CompressionPlugin(),
@@ -80,6 +77,9 @@ module.exports = {
   entry: './src/index.js',
   devtool: 'cheap-module-source-map',
   output: {
+    // Replaces clean-webpack-plugin: webpack 5 empties output.path itself,
+    // which removes a transitive dependency chain with known vulnerabilities.
+    clean: true,
     path: path.join(__dirname, 'dist'),
     filename: 'rapidoc-min.js',
     publicPath: '',
