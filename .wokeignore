@@ -3,7 +3,7 @@
 # - docs example specs and vendored third-party code, where the flagged words are
 #   sample data or library identifiers that users see in the examples;
 # - generated bundles built from dependencies (dist/, docs/*.js), where the match is
-#   the Prism hook name "before-sanity-check";
+#   a Prism hook name;
 # - package-lock.json, where base64 integrity hashes produce random matches.
 docs/examples/markdown-headings.html
 docs/images/example1_files/rapidoc-min.js
