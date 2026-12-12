@@ -1,6 +1,6 @@
 {
   "name": "@sctg/rapidoc",
-  "version": "9.3.8-b",
+  "version": "9.3.9-b",
   "description": "RapiDoc - Open API spec viewer with built in console",
   "author": "Mrinmoy Majumdar <mrin9@yahoo.com>",
   "homepage": "https://rapidocweb.com",
@@ -56,28 +56,27 @@
     "@babel/core": "^7.28.5",
     "@babel/eslint-parser": "^7.28.5",
     "@babel/preset-env": "^7.28.5",
+    "@eslint/eslintrc": "^3.3.3",
     "babel-loader": "^10.0.0",
     "babel-plugin-template-html-minifier": "^4.1.0",
-    "clean-webpack-plugin": "^4.0.0",
-    "compression-webpack-plugin": "^11.1.0",
+    "compression-webpack-plugin": "^12.0.0",
     "css-loader": "^7.1.2",
     "eslint": "^9.39.1",
-    "@eslint/eslintrc": "^3.3.3",
     "eslint-import-resolver-webpack": "^0.13.10",
     "eslint-plugin-import": "^2.32.0",
     "eslint-webpack-plugin": "5.0.2",
-    "jsdom": "^27.2.0",
     "file-loader": "^6.2.0",
-    "filemanager-webpack-plugin": "^9.0.1",
+    "filemanager-webpack-plugin": "^10.0.1",
     "html-webpack-plugin": "^5.6.5",
     "inspectpack": "^4.7.1",
+    "jsdom": "^27.2.0",
     "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.3.15",
     "unminified-webpack-plugin": "^3.0.0",
     "webpack": "^5.103.0",
     "webpack-bundle-analyzer": "^5.0.1",
     "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "5.2.2"
+    "webpack-dev-server": "^6.2.1"
   },
   "engines": {
     "node": ">=18.16.0"
@@ -85,5 +84,19 @@
   "publishConfig": {
     "tag": "latest",
     "access": "public"
+  },
+  "overrides": {
+    "@swagger-api/apidom-reference": "^1.15.0",
+    "archiver": "^8.0.0",
+    "websocket-driver": "^0.8.3",
+    "archiver-utils": {
+      "glob": "^15.0.3"
+    },
+    "renderkid": {
+      "css-select": "^7.0.0"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.12"
+    }
   }
 }
