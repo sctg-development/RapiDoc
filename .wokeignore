@@ -1,0 +1,12 @@
+# woke (inclusive language check) reads this file at the git root, gitignore syntax.
+# These files are third-party or example content published with the docs site:
+# the word "dummy" comes from the example data and vendored code, not from our prose.
+# Rewriting them would change the examples shown to users, so they are excluded.
+docs/examples/markdown-headings.html
+docs/images/example1_files/rapidoc-min.js
+docs/images/prism.js
+docs/specs/perf-v2.yaml
+docs/specs/perf-v3.yaml
+docs/specs/readOnly-writeOnly.json
+docs/specs/slots.yaml
+docs/specs/sw.yaml
