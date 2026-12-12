@@ -6,7 +6,7 @@
 #   a Prism hook name;
 # - package-lock.json, where base64 integrity hashes produce random matches.
 docs/examples/markdown-headings.html
-docs/images/example1_files/rapidoc-min.js
+docs/images/example1_files/
 docs/images/prism.js
 docs/prismjs/prism.js
 docs/specs/perf-v2.yaml
