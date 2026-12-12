@@ -11,6 +11,10 @@ import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-http';
 import 'prismjs/components/prism-csharp';
 import 'prismjs/components/prism-typescript';
+// prism-jsdoc extends the "javadoclike" language but does not load it itself.
+// It must be imported first, otherwise the bundle throws when evaluated
+// ("Cannot set properties of undefined") and the component never registers.
+import 'prismjs/components/prism-javadoclike';
 import 'prismjs/components/prism-jsdoc';
 
 // Styles

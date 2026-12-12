@@ -1,7 +1,7 @@
 
 /**
 * @preserve
-* RapiDoc 9.3.8-b - WebComponent to View OpenAPI docs
+* RapiDoc 9.3.9-b - WebComponent to View OpenAPI docs
 * License: MIT
 * Repo   : https://github.com/sctg-development/RapiDoc
 * Author : Mrinmoy Majumdar
@@ -10530,6 +10530,8 @@ class OauthReceiver extends HTMLElement {
 customElements.define('oauth-receiver', OauthReceiver);
 // EXTERNAL MODULE: ./node_modules/prismjs/components/prism-typescript.js
 var prism_typescript = __webpack_require__(587);
+// EXTERNAL MODULE: ./node_modules/prismjs/components/prism-javadoclike.js
+var prism_javadoclike = __webpack_require__(643);
 // EXTERNAL MODULE: ./node_modules/prismjs/components/prism-jsdoc.js
 var prism_jsdoc = __webpack_require__(625);
 ;// ./src/templates/json-schema-viewer-template.js
@@ -10716,6 +10718,10 @@ function jsonSchemaViewerTemplate(isMini = false) {
 
 
 
+
+// prism-jsdoc extends the "javadoclike" language but does not load it itself.
+// It must be imported first, otherwise the bundle throws when evaluated
+// ("Cannot set properties of undefined") and the component never registers.
 
 
 
@@ -14679,6 +14685,100 @@ delete Prism.languages.go['class-name'];
 
 /***/ },
 
+/***/ 643
+() {
+
+(function (Prism) {
+
+	var javaDocLike = Prism.languages.javadoclike = {
+		'parameter': {
+			pattern: /(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*@(?:arg|arguments|param)\s+)\w+/m,
+			lookbehind: true
+		},
+		'keyword': {
+			// keywords are the first word in a line preceded be an `@` or surrounded by curly braces.
+			// @word, {@word}
+			pattern: /(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*|\{)@[a-z][a-zA-Z-]+\b/m,
+			lookbehind: true
+		},
+		'punctuation': /[{}]/
+	};
+
+
+	/**
+	 * Adds doc comment support to the given language and calls a given callback on each doc comment pattern.
+	 *
+	 * @param {string} lang the language add doc comment support to.
+	 * @param {(pattern: {inside: {rest: undefined}}) => void} callback the function called with each doc comment pattern as argument.
+	 */
+	function docCommentSupport(lang, callback) {
+		var tokenName = 'doc-comment';
+
+		var grammar = Prism.languages[lang];
+		if (!grammar) {
+			return;
+		}
+		var token = grammar[tokenName];
+
+		if (!token) {
+			// add doc comment: /** */
+			var definition = {};
+			definition[tokenName] = {
+				pattern: /(^|[^\\])\/\*\*[^/][\s\S]*?(?:\*\/|$)/,
+				lookbehind: true,
+				alias: 'comment'
+			};
+
+			grammar = Prism.languages.insertBefore(lang, 'comment', definition);
+			token = grammar[tokenName];
+		}
+
+		if (token instanceof RegExp) { // convert regex to object
+			token = grammar[tokenName] = { pattern: token };
+		}
+
+		if (Array.isArray(token)) {
+			for (var i = 0, l = token.length; i < l; i++) {
+				if (token[i] instanceof RegExp) {
+					token[i] = { pattern: token[i] };
+				}
+				callback(token[i]);
+			}
+		} else {
+			callback(token);
+		}
+	}
+
+	/**
+	 * Adds doc-comment support to the given languages for the given documentation language.
+	 *
+	 * @param {string[]|string} languages
+	 * @param {Object} docLanguage
+	 */
+	function addSupport(languages, docLanguage) {
+		if (typeof languages === 'string') {
+			languages = [languages];
+		}
+
+		languages.forEach(function (lang) {
+			docCommentSupport(lang, function (pattern) {
+				if (!pattern.inside) {
+					pattern.inside = {};
+				}
+				pattern.inside.rest = docLanguage;
+			});
+		});
+	}
+
+	Object.defineProperty(javaDocLike, 'addSupport', { value: addSupport });
+
+	javaDocLike.addSupport(['java', 'javascript', 'php'], javaDocLike);
+
+}(Prism));
+
+
+/***/ },
+
 /***/ 625
 () {
 
@@ -17911,7 +18011,7 @@ exports.error = (regexp, msg) => {
 /******/ 	__webpack_require__.hmrF = () => ("main." + __webpack_require__.h() + ".hot-update.json");
 /******/ 	
 /******/ 	/* webpack/runtime/getFullHash */
-/******/ 	__webpack_require__.h = () => ("1acc9081ad346caca757");
+/******/ 	__webpack_require__.h = () => ("1068a2a9ecd628fb9c7e");
 /******/ 	
 /******/ 	/* webpack/runtime/global */
 /******/ 	__webpack_require__.g = (function() {

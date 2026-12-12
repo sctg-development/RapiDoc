@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { JSDOM } from 'jsdom';
+import { JSDOM, VirtualConsole } from 'jsdom';
 import { test } from 'node:test';
 
 const DIST_SCRIPT = path.resolve('./dist/rapidoc.js');
@@ -119,4 +119,45 @@ test('RapiDoc setApiServer and setApiKey integration', async () => {
         // If no security schemes, pass the test but log a note
         assert.ok(true, 'no security schemes present to test setApiKey');
     }
+});
+
+/*
+ * Regression test: when the bundle is evaluated, Prism's "jsdoc" language used to extend
+ * "javadoclike" before that language was defined. The bundle then threw
+ * "Cannot set properties of undefined (setting 'parameter')". The component still
+ * registered in that case, so the other tests above did not catch it: we must check
+ * that no uncaught exception is reported while the bundle runs.
+ */
+test('RapiDoc bundle evaluates without uncaught exceptions (Prism javadoclike regression)', async () => {
+    const reportedErrors = [];
+    const virtualConsole = new VirtualConsole();
+    // JSDOM reports exceptions thrown by injected scripts through the 'jsdomError' event.
+    virtualConsole.on('jsdomError', (err) => reportedErrors.push(err));
+
+    const dom = new JSDOM('<!doctype html><html><body></body></html>', {
+        runScripts: 'dangerously',
+        resources: 'usable',
+        url: 'http://localhost/',
+        virtualConsole,
+    });
+    const { window } = dom;
+    window.IntersectionObserver = class {
+        constructor(cb) { this.cb = cb; }
+        observe() { }
+        unobserve() { }
+        disconnect() { }
+    };
+    window.FontFace = class FontFace { constructor() { } load() { return Promise.resolve(this); } };
+    window.matchMedia = () => ({ matches: false, addListener: () => { }, removeListener: () => { } });
+
+    const code = await fs.readFile(DIST_SCRIPT, 'utf8');
+    const scriptEl = window.document.createElement('script');
+    scriptEl.textContent = code;
+    window.document.body.appendChild(scriptEl);
+
+    const registered = await waitFor(() => window.customElements.get('rapi-doc') != null, 5000);
+    assert.ok(registered, 'rapi-doc custom element should be registered');
+
+    const messages = reportedErrors.map((err) => String(err?.message ?? err));
+    assert.deepEqual(messages, [], 'the bundle must not throw while it is evaluated');
 });
