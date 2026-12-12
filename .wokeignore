@@ -1,12 +1,22 @@
 # woke (inclusive language check) reads this file at the git root, gitignore syntax.
-# These files are third-party or example content published with the docs site:
-# the word "dummy" comes from the example data and vendored code, not from our prose.
-# Rewriting them would change the examples shown to users, so they are excluded.
+# Excluded files are not authored prose:
+# - docs example specs and vendored third-party code, where the flagged words are
+#   sample data or library identifiers that users see in the examples;
+# - generated bundles built from dependencies (dist/, docs/*.js), where the match is
+#   the Prism hook name "before-sanity-check";
+# - package-lock.json, where base64 integrity hashes produce random matches.
 docs/examples/markdown-headings.html
 docs/images/example1_files/rapidoc-min.js
 docs/images/prism.js
+docs/prismjs/prism.js
 docs/specs/perf-v2.yaml
 docs/specs/perf-v3.yaml
 docs/specs/readOnly-writeOnly.json
 docs/specs/slots.yaml
 docs/specs/sw.yaml
+dist/rapidoc.js
+dist/rapidoc-min.js
+dist/rapidoc-min.js.map
+docs/rapidoc.js
+docs/rapidoc-min.js
+package-lock.json
